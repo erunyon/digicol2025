@@ -1,0 +1,11 @@
+<footer id="footer" class="site-footer">
+	<a href="/toc/">Table of Contents</a>
+	{%- assign currentPage = collections.withNavigation | where: "url", page.url | first %}
+	<nav id="nav">
+		{% if home == true %}<a href="{{ collections.pages[0].url }}">Next &rarr;</a>{% endif %}
+		{% if currentPage.previous_url %}<a id="previous" href="{{ currentPage.previous_url }}">&larr; Previous</a>{% endif %}
+		{% if currentPage.previous_url and currentPage.next_url %} | {% endif %}
+		{% if currentPage.next_url %}<a id="next" href="{{ currentPage.next_url }}">Next &rarr;</a>{% endif %}
+	</nav>
+	<a href="{{ site.digicol_url }}">#HTHE3</a>
+</footer>

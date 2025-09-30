@@ -1,0 +1,26 @@
+.card-group { gap:1rem; }
+.card-group-1 {
+	.card-body { row-rule:5px solid gray; }
+}
+.card-group-2 {
+	.card-body { row-rule:5px solid DarkRed, 4px dashed DarkSlateGray; }
+	.card-image { display:none; }
+}
+
+.row-rule-repeat { display:flex; flex-direction:column; gap:1rem; margin:0; padding:0; list-style:none;
+	row-rule:
+		repeat(2, 10px dotted DarkRed),
+		10px solid DarkOrange,
+		repeat(auto, 10px dashed DarkGreen);
+}
+
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4rem 2rem; padding:0; text-align:center; list-style:none;
+	row-rule: 10px solid #0c2340;
+	column-rule: 5px solid #ae9142;
+	column-rule-outset: 0px;
+	column-rule-break: intersection;
+
+	.stat-item { align-content:center; }
+	.stat-value { display:block; font-size:4rem; line-height:1.2em; }
+	.stat-label { font-size:1.2rem; }
+}

@@ -1,0 +1,7 @@
+.image-set { margin-block:1rem; background-size:cover; background-position:center; max-width:800px; aspect-ratio:16/9; }
+.image-set-density {
+	background-image: image-set(
+		url("/images/creatures/brass-dragon-wyrmling.webp") 1x,
+		url("/images/creatures/brass-dragon.webp") 2x
+	);
+}

@@ -1,0 +1,62 @@
+select { font-size:1rem;
+	&.basic span { font-style:italic; }
+}
+
+.custom-select {
+	&, &::picker(select) {
+		appearance:base-select;
+	}
+	.size { font-style:italic; }
+}
+
+.styled { --border-radius:0.5rem; padding:0; border-radius:var(--border-radius); background:#fff; transition:0.4s;
+	&::picker(select) {
+		border-radius:var(--border-radius);
+		margin-block-start:0.2rem;
+		padding:0;
+		box-shadow:0px 12.8px 28.8px rgba(0, 0, 0, 0.13), 0px 0px 9.2px rgba(0, 0, 0, 0.11);
+		border:1px solid #7d7d7d;
+	}
+	&::picker-icon { display:none; }
+
+	option,
+	selectedcontent {
+		display:grid;
+		gap:0 0.5rem;
+		padding:0.2rem 0.4rem;
+		font-size:1rem;
+		align-items:center;
+		line-height:1.2;
+		img { grid-row:span 2; border-radius:var(--border-radius); }
+	}
+
+	selectedcontent { grid-template-columns:auto auto;
+		img { width:1.5rem; }
+		.name { grid-row:span 2; }
+		.size { display:none }
+	}
+	button { display:flex;
+		svg { align-self:center; margin-right:0.5rem; }
+	}
+	&:open svg {
+		rotate: 180deg;
+	}
+
+	option { grid-template-columns:2rem 1fr; padding:0.2rem 2.6rem 0.2rem 0.3rem;
+		&::checkmark {
+			position: absolute;
+			right: var(--padding);
+			right: 1rem;
+			content: '';
+			background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAtOTYwIDk2MCA5NjAiIHdpZHRoPSIyNHB4IiBmaWxsPSIjMWYxZjFmIj48cGF0aCBkPSJtNDI0LTI5NiAyODItMjgyLTU2LTU2LTIyNiAyMjYtMTE0LTExNC01NiA1NiAxNzAgMTcwWm01NiAyMTZxLTgzIDAtMTU2LTMxLjVUMTk3LTE5N3EtNTQtNTQtODUuNS0xMjdUODAtNDgwcTAtODMgMzEuNS0xNTZUMTk3LTc2M3E1NC01NCAxMjctODUuNVQ0ODAtODgwcTgzIDAgMTU2IDMxLjVUNzYzLTc2M3E1NCA1NCA4NS41IDEyN1Q4ODAtNDgwcTAgODMtMzEuNSAxNTZUNzYzLTE5N3EtNTQgNTQtMTI3IDg1LjVUNDgwLTgwWm0wLTgwcTEzNCAwIDIyNy05M3Q5My0yMjdxMC0xMzQtOTMtMjI3dC0yMjctOTNxLTEzNCAwLTIyNyA5M3QtOTMgMjI3cTAgMTM0IDkzIDIyN3QyMjcgOTNabTAtMzIwWiIvPjwvc3ZnPg==') no-repeat center;
+			background-size: contain;
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+		&:nth-child(even) { background:#eee; }
+		&:checked { background:rgb(249, 239, 149); }
+		&:hover { cursor:pointer; background:#cbe7ff; }
+		.size { display:block; font-size:0.7em; color:#595959; }
+	}
+
+}

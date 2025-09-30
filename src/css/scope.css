@@ -1,0 +1,23 @@
+.card-group-1 {
+	a { color:red; }
+}
+
+@scope (.card-group-2) {
+	.card-image { display:none; }
+	a { color:red; }
+}
+
+@scope (.card-group-3) to (.card-content) {
+	.card-image { display:none; }
+	a { color:red; }
+}
+
+.nav--subnav {
+	ul { margin-left:1rem; }
+	@scope (.nav-level-1) to (ul) {
+		a { font-weight: bold; }
+	}
+	@scope (.nav-level-3) to (ul) {
+		a { text-transform: uppercase; }
+	}
+}

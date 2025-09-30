@@ -1,0 +1,14 @@
+button { font-size:1.2rem; }
+.popover { padding:1rem 2rem; border:1px solid #000; border-radius:5px; }
+dialog::backdrop { background:rgba(0,0,0,0.5); }
+.no-backdrop::backdrop { background:none; }
+.confirm-dialog { overflow:visible;
+	footer button { font-size:1.2rem; }
+}
+.hover-link { font-size:2rem; }
+
+/* Speed up the interest interaction; Does not work yet */
+[interestfor] {
+	interest-show-delay: 0.1s;
+	interest-hide-delay: 0.1s;
+}

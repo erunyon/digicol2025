@@ -1,0 +1,21 @@
+{%- capture head_resources %}
+{% if css %}<link rel="stylesheet" href="/css/{{ css }}">{% endif %}
+<script src="/js/highlight.min.js"></script>
+<script src="/js/baseline-status.min.js" type="module"></script>
+{%- endcapture %}
+{% include '_head.html' %}
+<body class="b-feature {{ body_class }}">
+{% include '_skip-links.html' %}
+<div class="wrapper" id="wrapper">
+	{% include '_header.html' %}
+	<main id="content" class="site-content">
+		<div class="grid grid-2 align-items-center">
+			<h1>{{ title }}</h1>
+			{% if id %}<baseline-status class="baseline-status" featureId="{{ id }}"></baseline-status>{% endif %}
+		</div>
+		{{ content }}
+	</main>
+	{% include '_footer.html' %}
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+	{ "slug": "random-cover", "nav": false },
+	{ "slug": "random", "nav": true },
+	{ "slug": "scope-cover", "nav": false },
+	{ "slug": "scope", "nav": true },
+	{ "slug": "mixin", "nav": true }
+]

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author" content="Erik Runyon">
+<meta name="apple-mobile-web-app-title" content="{{ site.name | strip_html }}">
+<meta name="application-name" content="{{ site.name | strip_html }}">
+<meta property="og:description" name="description" content="{{ description | default: site.description }}">
+<meta property="og:site_name" content="{{ site.name | strip_html }}">
+<meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.name | strip_html }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name | strip_html }} | Erik Runyon</title>
+<link rel="manifest" href="/manifest.json" crossorigin="use-credentials">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js"></script>
+{{ head_resources }}
+</head>

@@ -1,0 +1,36 @@
+@function --opacity(--color <color>, --opacity <percentage>: 80%) {
+	result: rgb(from var(--color) r g b / var(--opacity));
+}
+.demo { width:100%; height:70dvh; margin-block:2rem; align-content:center; text-align:center; background:url('/images/lego-tree-climb.webp') no-repeat center center / cover;
+	h2 { color:--opacity(var(--red), 50%); margin:0; font-size:12rem; font-weight:bold; }
+}
+
+@function --border(--size: 1px <length>, --style: solid <border-style>, --color: #000 <color>) {
+	result: var(--size) var(--style) var(--color);
+}
+.demo-border {
+	border: --border(, , #bc0f0f);
+	width:100%; height:200px; text-align:center; align-content:center; background:#fff;
+}
+
+@function --grid-gap(--size: md) {
+	--gap: if(
+		style(--size: sm): 0.5rem;
+		style(--size: md): 1.75rem;
+		style(--size: lg): 2.5rem;
+	);
+	@media (width > 80em) {
+		--gap: if(
+			style(--size: sm): 1.25rem;
+			style(--size: md): 2.75rem;
+			style(--size: lg): 4.5rem;
+		);
+	}
+	result: var(--gap);
+}
+
+.size-select { margin-block:1rem; font-size:1.2rem; }
+.grid-gap-demo { border:1px solid #000;
+	ul { display:grid; gap:--grid-gap(); grid-template-columns:repeat(4,1fr); list-style:none; margin:0; padding:1rem; 	row-rule: 1px solid var(--heading-color); column-rule: 1px solid var(--brown); }
+	li { margin:0; padding:0; text-align:center; background:#fff; }
+}
